@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>🍽️ Tilaa ruokaa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <h1 class="admin-title">🍽️ Tervetuloa ravintolaan</h1>
+    <p class="admin-subtitle">Valitse annokset ja tee tilaus helposti.</p>
+
+    <div th:if="${orderSuccess}" class="flash flash-success" th:text="${orderSuccess}"></div>
+    <div th:if="${orderError}" class="flash flash-error" th:text="${orderError}"></div>
+
+    <h2>Ruokalista</h2>
+
+    <form th:action="@{/orders/create}" method="post" id="orderForm">
+
+        <table class="orders-table">
+            <thead>
+            <tr>
+                <th>Valitse</th>
+                <th>Nimi</th>
+                <th>Kuvaus</th>
+                <th>Hinta</th>
+                <th>Määrä</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="item, i : ${menuItems}">
+                <td>
+                    <input type="checkbox"
+                           name="itemIds"
+                           th:value="${item.id}"
+                           class="item-checkbox"
+                           th:attr="data-index=${i.index}">
+                </td>
+
+                <td th:text="${item.name}"></td>
+                <td th:text="${item.description}"></td>
+
+                <td>
+                    <span th:text="${item.price}" class="price"></span> €
+                </td>
+
+                <td>
+                    <input type="number"
+                           name="quantities"
+                           min="1"
+                           value="1"
+                           class="quantity-input qty-input"
+                           th:attr="data-index=${i.index}">
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h3>Kokonaishinta: <span id="totalPrice">0.00</span> €</h3>
+
+        <label for="customerName">Nimesi:</label>
+        <input id="customerName" type="text" name="customerName" required>
+
+        <br><br>
+
+        <button type="submit" class="save-btn">Tee tilaus</button>
+    </form>
+
+    <a class="back-btn" th:href="@{/admin/menu}">← Admin-näkymä</a>
+
+</div>
+
+<script>
+    function calculateTotal() {
+        let total = 0;
+
+        const checkboxes = document.querySelectorAll(".item-checkbox");
+        const quantities = document.querySelectorAll(".quantity-input");
+        const prices = document.querySelectorAll(".price");
+
+        checkboxes.forEach((checkbox, index) => {
+            if (checkbox.checked) {
+                const qty = parseInt(quantities[index].value);
+                const price = parseFloat(prices[index].textContent);
+                total += qty * price;
+            }
+        });
+
+        document.getElementById("totalPrice").textContent = total.toFixed(2);
+    }
+
+    document.querySelectorAll(".item-checkbox").forEach(cb => {
+        cb.addEventListener("change", calculateTotal);
+    });
+
+    document.querySelectorAll(".quantity-input").forEach(qty => {
+        qty.addEventListener("input", calculateTotal);
+    });
+</script>
+
+</body>
+</html>

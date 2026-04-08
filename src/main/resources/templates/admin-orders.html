@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>📦 Tilaukset (Admin)</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <h1 class="admin-title">📦 Tilaukset (Admin)</h1>
+    <p class="admin-subtitle">Täältä näet kaikki asiakkaiden tekemät tilaukset.</p>
+
+    <h2>Aktiiviset tilaukset</h2>
+
+    <table class="orders-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Asiakas</th>
+            <th>Aika</th>
+            <th>Sisältö</th>
+            <th>Status</th>
+            <th>Yhteensä</th>
+            <th>Toiminnot</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="order : ${orders}" th:if="${order.status != 'Valmis'}">
+            <td th:text="${order.id}"></td>
+            <td th:text="${order.customerName}"></td>
+            <td th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
+
+            <td>
+                <ul class="order-items">
+                    <li th:each="item : ${order.items}">
+                        <span class="item-name" th:text="${item.menuItem.name}"></span>
+                        <span class="item-qty" th:text="${item.quantity} + ' kpl'"></span>
+                        <span class="item-price" th:text="${item.totalPrice} + ' €'"></span>
+                    </li>
+                </ul>
+            </td>
+
+            <td>
+                <span class="status"
+                      th:classappend="${order.status == 'Uusi'} ? ' status-uusi' : (${order.status == 'Valmistuu'} ? ' status-valmistuu' : ' status-valmis')"
+                      th:text="${order.status}">
+                </span>
+            </td>
+
+            <td class="total-price">
+                <span th:text="${order.totalPrice}"></span> €
+            </td>
+
+            <td>
+                <a class="edit-btn"
+                   th:href="@{'/admin/orders/status/' + ${order.id} + '/Valmistuu'}">Valmistuu</a>
+
+                <a class="save-btn"
+                   th:href="@{'/admin/orders/status/' + ${order.id} + '/Valmis'}">Valmis</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Valmiit tilaukset</h2>
+
+    <table class="orders-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Asiakas</th>
+            <th>Aika</th>
+            <th>Sisältö</th>
+            <th>Status</th>
+            <th>Yhteensä</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="order : ${orders}" th:if="${order.status == 'Valmis'}">
+            <td th:text="${order.id}"></td>
+            <td th:text="${order.customerName}"></td>
+            <td th:text="${#temporals.format(order.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
+
+            <td>
+                <ul class="order-items">
+                    <li th:each="item : ${order.items}">
+                        <span class="item-name" th:text="${item.menuItem.name}"></span>
+                        <span class="item-qty" th:text="${item.quantity} + ' kpl'"></span>
+                        <span class="item-price" th:text="${item.totalPrice} + ' €'"></span>
+                    </li>
+                </ul>
+            </td>
+
+            <td>
+                <span class="status status-valmis">Valmis</span>
+            </td>
+
+            <td class="total-price">
+                <span th:text="${order.totalPrice}"></span> €
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a class="back-btn" th:href="@{/admin/menu}">← Palaa hallintaan</a>
+
+</div>
+
+</body>
+</html>

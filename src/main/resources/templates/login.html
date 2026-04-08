@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <h1 class="admin-title">🔐 Admin kirjautuminen</h1>
+
+    <form th:action="@{/login}" method="post" class="form-box">
+
+        <label>Käyttäjänimi:</label>
+        <input type="text" name="username" required>
+
+        <label>Salasana:</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="save-btn">Kirjaudu</button>
+    </form>
+
+    <a class="back-btn" th:href="@{/}">← Takaisin etusivulle</a>
+
+</div>
+
+</body>
+</html>

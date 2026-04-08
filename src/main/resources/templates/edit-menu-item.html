@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Muokkaa annosta</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <h1 class="admin-title">✏️ Muokkaa annosta</h1>
+    <p class="admin-subtitle">Päivitä annoksen tiedot ja tallenna muutokset.</p>
+
+    <form th:action="@{'/admin/menu/update/' + ${menuItem.id}}" 
+          th:object="${menuItem}" 
+          method="post" 
+          class="form-box">
+
+        <label>Nimi:</label>
+        <input type="text" th:field="*{name}">
+        <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+        <label>Kuvaus:</label>
+        <input type="text" th:field="*{description}">
+        <div class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+
+        <label>Hinta (€):</label>
+        <input type="number" step="0.01" th:field="*{price}">
+        <div class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+
+        <button type="submit" class="save-btn">Tallenna muutokset</button>
+    </form>
+
+    <a class="back-btn" th:href="@{/admin/menu}">← Takaisin ruokalistaan</a>
+
+</div>
+
+</body>
+</html>

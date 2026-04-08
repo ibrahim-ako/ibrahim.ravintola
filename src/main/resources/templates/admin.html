@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>🍽️ Ruokalistan hallinta</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="admin-container">
+
+    <h1 class="admin-title">🍽️ Ruokalistan hallinta</h1>
+    <p class="admin-subtitle">Lisää, muokkaa ja poista annoksia.</p>
+
+    <h2>Nykyiset annokset</h2>
+
+    <table class="orders-table">
+        <thead>
+        <tr>
+            <th>Nimi</th>
+            <th>Kuvaus</th>
+            <th>Hinta</th>
+            <th>Toiminnot</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="item : ${menuItems}">
+            <td th:text="${item.name}"></td>
+            <td th:text="${item.description}"></td>
+            <td th:text="${item.price} + ' €'"></td>
+
+            <td>
+                <a class="edit-btn" th:href="@{'/admin/menu/edit/' + ${item.id}}">Muokkaa</a>
+                <a class="delete-btn"
+                   th:href="@{'/admin/menu/delete/' + ${item.id}}"
+                   onclick="return confirm('Haluatko varmasti poistaa tämän annoksen?');">
+                    Poista
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Lisää uusi annos</h2>
+
+    <form th:action="@{/admin/menu}" th:object="${menuItem}" method="post" class="form-box">
+
+        <label>Nimi:</label>
+        <input type="text" th:field="*{name}">
+        <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+
+        <label>Kuvaus:</label>
+        <input type="text" th:field="*{description}">
+        <div class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+
+        <label>Hinta (€):</label>
+        <input type="number" step="0.01" th:field="*{price}">
+        <div class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+
+        <button type="submit" class="save-btn">Lisää annos</button>
+    </form>
+
+    <a class="back-btn" th:href="@{/admin/orders}">← Tilaukset</a>
+
+</div>
+
+</body>
